@@ -8,7 +8,7 @@ pub trait DVPInput {
 
     /// Reads `n` frames into the given buffers. The implementation must validate that the buffers
     /// provide sufficient space to hold all the frames.
-    async fn read(buffer: &[&[u8]], n: usize) -> Result<usize, Self::Error>;
+    async fn read(&mut self, buffer: &[&[u8]], n: usize) -> Result<usize, Self::Error>;
 }
 
 pub trait DVPInputContinuous: DVPInput {
