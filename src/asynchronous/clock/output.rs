@@ -11,10 +11,12 @@ use crate::common::Frequency;
 
 /// A [`ClockOutput`] is a peripheral that can output a clock-like signal through a GPIO.
 pub trait ClockOutput {
+    type Error;
+
     /// Configures the [`ClockOutput`] with the given frequency and duty cycle.
     /// Returns an [`Error`] if the requested duty cycle or [`Frequency`] is outside of what is achievable by the implementor.
     /// Returns the duty cycle and [`Frequency`] achieved. The user must decide if the achieved configuration is valid.
-    fn configure(&mut self, duty: u8, frequency: Frequency) -> Result<(u8, Frequency), Error>;
+    fn configure(&mut self, duty: u8, frequency: Frequency) -> Result<(u8, Frequency), Self::Error>;
 
     /// Enables the [`ClockOutput`] and starts generating the external signal.
     fn enable(&mut self);
@@ -30,16 +32,6 @@ pub trait ClockOutput {
 
     /// Returns the [`Signal`] type of GPIO output of this [`ClockOutput`].
     fn signal(&self) -> Signal;
-}
-
-/// Errors associated with [`ClockOutput`].
-#[derive(Clone, Copy, Eq, PartialEq)]
-pub enum Error {
-    /// The duty cycle requested cannot be provided.
-    InvalidDutyCycle,
-
-    /// The frequency requested cannot be provided.
-    InvalidFrequency,
 }
 
 /// The kind of signal a [`ClockOutput`] can generate.

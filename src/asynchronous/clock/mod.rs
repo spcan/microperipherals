@@ -4,4 +4,4 @@ mod output;
 
 pub use crate::common::Frequency;
 
-pub use output::ClockOutput;
+pub use output::{ClockOutput, Signal};
