@@ -1,6 +1,8 @@
 //! General abstraction for microcontroller peripherals.
 //! The traits and abstraction in this crate are designed with the mission to enabe easy driver implementation.
 
+#![no_std]
+
 #[cfg(not(feature = "blocking-only"))]
 pub mod asynchronous;
 
