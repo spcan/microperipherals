@@ -11,6 +11,7 @@ use crate::common::Frequency;
 
 /// A [`ClockOutput`] is a peripheral that can output a clock-like signal through a GPIO.
 pub trait ClockOutput {
+    /// Errors that can arise when configuring a [`ClockOutput`].
     type Error;
 
     /// Configures the [`ClockOutput`] with the given frequency and duty cycle.

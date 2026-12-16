@@ -3,6 +3,8 @@
 
 #![no_std]
 
+#![allow(async_fn_in_trait)]
+
 #[cfg(not(feature = "blocking-only"))]
 pub mod asynchronous;
 
